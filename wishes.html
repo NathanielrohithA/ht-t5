@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8cbd0">
+    <title>Happy Birthday!</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page page-wishes floral-page">
+
+    <div class="floral-vine vine-left" aria-hidden="true">
+        <svg viewBox="0 0 260 300">
+            <path d="M-15 280 C70 220 15 145 105 100 S170 30 250 -15"/>
+            <path d="M55 220 C5 190 0 145 12 125 C48 137 65 175 55 220Z"/>
+            <path d="M80 175 C110 125 145 125 165 140 C145 175 115 185 80 175Z"/>
+            <path d="M110 115 C65 90 65 50 80 30 C115 55 125 85 110 115Z"/>
+            <path d="M145 75 C165 30 205 25 225 40 C205 75 175 85 145 75Z"/>
+            <path d="M25 255 C-5 235 -15 205 -5 185 C25 200 40 230 25 255Z"/>
+        </svg>
+    </div>
+
+    <div class="floral-vine vine-right" aria-hidden="true">
+        <svg viewBox="0 0 260 300">
+            <path d="M275 280 C190 220 245 145 155 100 S90 30 10 -15"/>
+            <path d="M205 220 C255 190 260 145 248 125 C212 137 195 175 205 220Z"/>
+            <path d="M180 175 C150 125 115 125 95 140 C115 175 145 185 180 175Z"/>
+            <path d="M150 115 C195 90 195 50 180 30 C145 55 135 85 150 115Z"/>
+            <path d="M115 75 C95 30 55 25 35 40 C55 75 85 85 115 75Z"/>
+            <path d="M235 255 C265 235 275 205 265 185 C235 200 220 230 235 255Z"/>
+        </svg>
+    </div>
+
+    <div class="glitter-background" aria-hidden="true"></div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <main class="floral-poster" id="birthdayCard">
+
+        <div class="poster-inner-border"></div>
+
+        <div class="top-decoration">
+            <span>✦</span>
+            <span class="top-decoration-text">A SPECIAL DAY • A SPECIAL PERSON</span>
+            <span>✦</span>
+        </div>
+
+        <div class="portrait-area">
+            <div class="portrait-halo"></div>
+
+            <div class="portrait-frame">
+                <img
+                    id="wishPhoto"
+                    class="person-photo"
+                    alt="Birthday person"
+                >
+            </div>
+
+            <span class="portrait-star star-a">✦</span>
+            <span class="portrait-star star-b">✧</span>
+            <span class="portrait-star star-c">✦</span>
+            <span class="portrait-heart">♡</span>
+        </div>
+
+        <div class="birthday-heading">
+            <p class="heading-small">A DAY FILLED WITH LOVE</p>
+
+            <h1>
+                <span class="happy-word">Happy</span>
+                <span class="birthday-word">Birthday</span>
+            </h1>
+
+            <div class="name-decoration">
+                <span></span>
+                <p id="displayName">Dear Friend</p>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="wish-message">
+            <p class="wish-intro">Wishing you a</p>
+            <p class="wish-highlight">wonderful life.</p>
+
+            <div class="wish-divider">
+                <span>✧</span>
+                <span>♡</span>
+                <span>✧</span>
+            </div>
+
+            <h2>A Beautiful Year Ahead</h2>
+
+            <p class="main-wish" id="mainWish">
+                May your life be filled with happiness, love,
+                success and beautiful memories.
+            </p>
+
+            <blockquote class="personal-note" id="personalNote" hidden></blockquote>
+
+            <p class="relationship-line" id="relationshipLine"></p>
+        </div>
+
+        <div class="birthday-details">
+            <span class="detail-item" id="displayDate">🎂 Birthday date</span>
+            <span class="detail-item" id="displayAge" hidden></span>
+        </div>
+
+        <div class="closing-message">
+            <p>Keep smiling. Keep shining.</p>
+            <p class="closing-script">You deserve all the happiness!</p>
+        </div>
+
+        <div class="bottom-decoration">
+            <span>❀</span>
+            <span>MADE WITH LOVE JUST FOR YOU</span>
+            <span>❀</span>
+        </div>
+
+        <div class="card-actions" data-html2canvas-ignore="true">
+            <button id="downloadWishes" class="primary-button" type="button">
+                Download Birthday Poster <span>↓</span>
+            </button>
+
+            <button
+                class="secondary-button"
+                type="button"
+                onclick="window.location.href='index.html'"
+            >
+                ＋ Create Another Wish
+            </button>
+
+            <p class="download-hint" id="downloadHint">
+                Save this beautiful memory and share the love.
+            </p>
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

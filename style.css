@@ -1,0 +1,588 @@
+
+/* =========================================
+   FLORAL PINK BIRTHDAY POSTER
+   Reference-inspired wishes page
+========================================= */
+
+.page-wishes.floral-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 45px 15px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 15% 75%, rgba(255,255,230,.75), transparent 38%),
+        radial-gradient(ellipse at 85% 65%, rgba(232,130,158,.35), transparent 42%),
+        linear-gradient(135deg, #f9d8d5, #f8c6cd 48%, #f6b9c5);
+}
+
+/* Fine paper texture */
+.floral-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .2;
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+
+.floral-page .ambient {
+    display: none;
+}
+
+/* Botanical corner decorations */
+.floral-vine {
+    position: fixed;
+    z-index: 1;
+    top: -12px;
+    width: min(30vw, 270px);
+    opacity: .76;
+    pointer-events: none;
+}
+
+.vine-left {
+    left: -12px;
+}
+
+.vine-right {
+    right: -12px;
+}
+
+.floral-vine svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.floral-vine path {
+    fill: #925b5d;
+    stroke: #925b5d;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Glitter dots */
+.glitter-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .8;
+    background-image:
+        radial-gradient(circle, #fff9d8 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,239,185,.9) 2px, transparent 3px);
+    background-size: 47px 53px, 31px 37px, 83px 91px;
+    background-position: 5px 8px, 15px 25px, 35px 40px;
+    mask-image: linear-gradient(transparent 25%, black 55%, black 100%);
+}
+
+/* Main poster */
+.floral-poster {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 680px);
+    min-height: 1050px;
+    margin: auto;
+    padding: 42px 35px 35px;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 8px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(255,247,229,.72), transparent 42%),
+        radial-gradient(ellipse at 80% 75%, rgba(239,133,159,.25), transparent 42%),
+        linear-gradient(145deg, #fbded8, #f9cbd0 55%, #f4b7c2);
+    box-shadow: 0 28px 85px rgba(103,44,58,.2);
+    animation: floralEnter 1s ease both;
+}
+
+.poster-inner-border {
+    position: absolute;
+    inset: 13px;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.65);
+    pointer-events: none;
+}
+
+.poster-inner-border::before,
+.poster-inner-border::after {
+    content: "❧";
+    position: absolute;
+    color: rgba(116,62,66,.48);
+    font-size: 42px;
+}
+
+.poster-inner-border::before {
+    top: -18px;
+    left: 12px;
+}
+
+.poster-inner-border::after {
+    right: 12px;
+    bottom: -18px;
+    transform: rotate(180deg);
+}
+
+/* Top title */
+.top-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin: 5px 0 30px;
+    color: #81434a;
+}
+
+.top-decoration span {
+    font-size: 17px;
+}
+
+.top-decoration-text {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* Circular photo */
+.portrait-area {
+    position: relative;
+    width: min(76vw, 390px);
+    aspect-ratio: 1;
+    margin: 0 auto 45px;
+    display: grid;
+    place-items: center;
+}
+
+.portrait-halo {
+    position: absolute;
+    inset: -13px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f9d4ce, #a65e67, #f7c9c4);
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.5),
+        0 12px 30px rgba(103,44,58,.15);
+}
+
+.portrait-frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 7px solid #f4c4c0;
+    border-radius: 50%;
+    background: #e8d4c0;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.5);
+}
+
+.person-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.portrait-star,
+.portrait-heart {
+    position: absolute;
+    z-index: 2;
+    color: #fff5d8;
+    text-shadow: 0 2px 10px rgba(138,71,76,.4);
+    animation: starTwinkle 2.5s ease-in-out infinite;
+}
+
+.star-a {
+    top: 8%;
+    right: -10%;
+    font-size: 30px;
+}
+
+.star-b {
+    bottom: 14%;
+    left: -12%;
+    font-size: 26px;
+    animation-delay: .8s;
+}
+
+.star-c {
+    top: 48%;
+    right: -17%;
+    font-size: 19px;
+    animation-delay: 1.2s;
+}
+
+.portrait-heart {
+    bottom: -22px;
+    right: 12%;
+    color: #9e454d;
+    font-size: 38px;
+}
+
+/* Script birthday heading */
+.birthday-heading {
+    position: relative;
+    margin-top: 15px;
+}
+
+.heading-small {
+    margin-bottom: 12px;
+    color: #87444a;
+    font: 600 10px "DM Sans", sans-serif;
+    letter-spacing: 4px;
+}
+
+.birthday-heading h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    color: #641b20;
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: .86;
+    text-shadow: 0 2px 1px rgba(255,255,255,.28);
+}
+
+.happy-word {
+    font-size: clamp(85px, 16vw, 130px);
+    transform: translateX(10px);
+}
+
+.birthday-word {
+    margin-top: 5px;
+    font-size: clamp(90px, 17vw, 145px);
+}
+
+/* Dynamic birthday person's name */
+.name-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 23px auto 22px;
+}
+
+.name-decoration span {
+    width: 48px;
+    height: 1px;
+    background: #a56c69;
+}
+
+.name-decoration p {
+    max-width: 70%;
+    color: #75343a;
+    font: 600 clamp(19px, 4vw, 27px) "Cormorant Garamond", serif;
+    overflow-wrap: anywhere;
+}
+
+/* Wish text */
+.wish-message {
+    max-width: 440px;
+    margin: 0 auto;
+    color: #56272c;
+    font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.wish-intro,
+.wish-highlight {
+    font-size: clamp(24px, 5vw, 33px);
+    line-height: 1.2;
+}
+
+.wish-highlight {
+    margin-top: 2px;
+}
+
+.wish-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+    color: #9d565d;
+}
+
+.wish-divider span:nth-child(2) {
+    font-size: 22px;
+}
+
+.wish-message h2 {
+    margin-bottom: 10px;
+    color: #77353b;
+    font: 600 25px "Cormorant Garamond", serif;
+}
+
+.main-wish {
+    font-size: 19px;
+    line-height: 1.55;
+}
+
+.personal-note {
+    margin: 16px auto 0;
+    padding: 13px 18px;
+    border-left: 2px solid #a65e67;
+    background: rgba(255,255,255,.24);
+    color: #66353a;
+    font: italic 18px/1.5 "Cormorant Garamond", serif;
+}
+
+.personal-note[hidden],
+.detail-item[hidden] {
+    display: none;
+}
+
+.relationship-line {
+    margin-top: 13px;
+    color: #8a4b51;
+    font: italic 17px "Cormorant Garamond", serif;
+}
+
+/* Birthday date and age */
+.birthday-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 23px auto;
+}
+
+.detail-item {
+    padding: 8px 15px;
+    border: 1px solid rgba(142,83,86,.28);
+    border-radius: 30px;
+    background: rgba(255,255,255,.28);
+    color: #733d42;
+    font: 500 13px "DM Sans", sans-serif;
+}
+
+/* Closing */
+.closing-message {
+    margin-top: 25px;
+    color: #74363c;
+    font: 17px "Cormorant Garamond", serif;
+}
+
+.closing-script {
+    margin-top: 5px;
+    font: 28px "Great Vibes", cursive;
+}
+
+.bottom-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-top: 35px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(128,67,73,.22);
+    color: #81444a;
+    font: 9px "DM Sans", sans-serif;
+    letter-spacing: 3px;
+}
+
+.bottom-decoration span:first-child,
+.bottom-decoration span:last-child {
+    font-size: 18px;
+}
+
+/* Action buttons */
+.floral-poster .card-actions {
+    position: relative;
+    z-index: 3;
+    max-width: 390px;
+    margin: 25px auto 0;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(128,67,73,.3);
+}
+
+.floral-poster .primary-button {
+    margin-top: 0;
+    background: linear-gradient(120deg, #9c4c59, #6c2933);
+    box-shadow: 0 8px 20px rgba(103,44,58,.2);
+}
+
+.floral-poster .secondary-button {
+    color: #713941;
+    background: rgba(255,255,255,.45);
+}
+
+.floral-poster .download-hint {
+    color: #82575b;
+}
+
+/* Confetti */
+.floral-page .confetti-layer {
+    position: fixed;
+    z-index: 4;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floral-page .confetti-piece {
+    position: absolute;
+    top: -35px;
+    color: #fff5d8;
+    text-shadow: 0 1px 5px rgba(122,55,66,.3);
+    animation: floralFall linear infinite;
+}
+
+/* Animations */
+@keyframes floralEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: .65; transform: scale(.85) rotate(0); }
+    50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+}
+
+@keyframes floralFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .page-wishes.floral-page {
+        padding: 22px 10px;
+    }
+
+    .floral-poster {
+        min-height: auto;
+        padding: 35px 20px 25px;
+    }
+
+    .top-decoration {
+        gap: 7px;
+        margin-bottom: 28px;
+    }
+
+    .top-decoration-text {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .portrait-area {
+        width: min(68vw, 300px);
+        margin-bottom: 37px;
+    }
+
+    .portrait-halo {
+        inset: -9px;
+    }
+
+    .portrait-frame {
+        border-width: 5px;
+    }
+
+    .happy-word {
+        font-size: clamp(76px, 19vw, 105px);
+    }
+
+    .birthday-word {
+        font-size: clamp(82px, 20vw, 112px);
+    }
+
+    .main-wish {
+        font-size: 17px;
+    }
+
+    .floral-vine {
+        width: 34vw;
+        opacity: .48;
+    }
+
+    .bottom-decoration {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floral-poster,
+    .portrait-star,
+    .floral-page .confetti-piece {
+        animation: none !important;
+    }
+}
+
+/* Clean poster export */
+.floral-poster.is-exporting {
+    animation: none;
+    box-shadow: none;
+}
+
+.floral-poster.is-exporting .card-actions {
+    display: none;
+}
+
+/* =====================================
+   FIX: HIGH-QUALITY POSTER EXPORT
+===================================== */
+
+.floral-poster.is-exporting {
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    background:
+        radial-gradient(ellipse at 50% 35%, #fff0e7 0%, transparent 43%),
+        linear-gradient(145deg, #fbded8, #f7c5cc 55%, #f3b3c0) !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+.floral-poster.is-exporting * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none;
+}
+
+/* Keep important text dark and readable */
+.floral-poster.is-exporting h1,
+.floral-poster.is-exporting h2,
+.floral-poster.is-exporting p,
+.floral-poster.is-exporting blockquote {
+    color: #67252e !important;
+}
+
+/* Preserve the portrait */
+.floral-poster.is-exporting .person-photo {
+    opacity: 1 !important;
+    filter: none !important;
+    object-fit: cover !important;
+}
+
+/* Hide screen-only controls */
+.floral-poster.is-exporting .card-actions {
+    display: none !important;
+}
+
+/* Keep decorative elements visible */
+.floral-poster.is-exporting .portrait-halo,
+.floral-poster.is-exporting .portrait-frame,
+.floral-poster.is-exporting .poster-inner-border,
+.floral-poster.is-exporting .portrait-star,
+.floral-poster.is-exporting .portrait-heart {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+

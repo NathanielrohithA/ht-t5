@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff1f5">
+    <meta name="description" content="Create a beautiful, personalized birthday greeting.">
+    <title>Create a Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page page-form">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="form-card">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE SURPRISE, MADE WITH LOVE</div>
+        <div class="hero-icon" aria-hidden="true">🎂</div>
+        <h1>Create a Birthday Surprise</h1>
+        <p class="intro">Turn a special person's day into a beautiful memory. Add their details and create a personalized birthday greeting.</p>
+
+        <form id="birthdayForm" novalidate>
+            <div class="field">
+                <label for="personName">Birthday person's name <span class="required">*</span></label>
+                <input type="text" id="personName" name="personName" placeholder="e.g. Beulah Mary" maxlength="40" autocomplete="name" required>
+                <small class="field-hint">This name will appear on the birthday poster.</small>
+            </div>
+
+            <div class="field">
+                <label for="birthDate">Date of birth <span class="required">*</span></label>
+                <input type="date" id="birthDate" name="birthDate" required>
+                <small class="field-hint">Used to display the birthday date and calculate their age.</small>
+            </div>
+
+            <div class="field">
+                <label for="relationship">Your relationship <span class="optional">(optional)</span></label>
+                <select id="relationship" name="relationship">
+                    <option value="Someone Special">Choose your relationship</option>
+                    <option>Friend</option>
+                    <option>Best Friend</option>
+                    <option>Brother</option>
+                    <option>Sister</option>
+                    <option>Mother</option>
+                    <option>Father</option>
+                    <option>Family Member</option>
+                    <option>Partner</option>
+                    <option>Colleague</option>
+                    <option>Someone Special</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="personPhoto">Choose their photo <span class="required">*</span></label>
+                <label class="upload-box" for="personPhoto">
+                    <span class="upload-symbol">＋</span>
+                    <span class="upload-title" id="uploadTitle">Choose a photo</span>
+                    <span class="upload-subtitle">JPG, PNG or WEBP · Maximum 10 MB</span>
+                    <img id="photoPreview" class="photo-preview" alt="Selected birthday person's photo preview" hidden>
+                </label>
+                <input class="file-input" type="file" id="personPhoto" name="personPhoto" accept="image/jpeg,image/png,image/webp,image/gif" required>
+            </div>
+
+            <div class="field">
+                <label for="personalMessage">Your personal message <span class="optional">(optional)</span></label>
+                <textarea id="personalMessage" name="personalMessage" rows="3" maxlength="220" placeholder="Write a few heartfelt words..."></textarea>
+                <div class="character-count"><span id="messageCount">0</span>/220</div>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+            <button class="primary-button" id="createButton" type="submit">
+                Create Birthday Greeting <span aria-hidden="true">✦</span>
+            </button>
+        </form>
+
+        <div class="privacy-note"><span aria-hidden="true">🔒</span> Your photo stays in this browser. Nothing is uploaded.</div>
+        <footer class="footer">Made with <span>♥</span> for someone wonderful</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
